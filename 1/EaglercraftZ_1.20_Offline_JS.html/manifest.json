@@ -1,0 +1,34 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "EaglercraftZ_1.20_Offline_JS.html",
+  "mimeType": "text/html",
+  "size": 51974891,
+  "chunkSize": 16777216,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 16777216,
+      "sha256": "50cb81fc08811c1ddf59ac9c40da080e5dc07f41fb427f34c13ec530122fefdb",
+      "gitBlobSha": "818eee53d60b6a89212d0288b2e44c24496a6143"
+    },
+    {
+      "path": "./chunk-00002.bin",
+      "size": 16777216,
+      "sha256": "81883824f279b8bb3aab53740dcf50bf9b4c069231fcebd79aaaef8f6b66a9b8",
+      "gitBlobSha": "33af03e632a62bd42ae4db90fb33e5fc83231ca4"
+    },
+    {
+      "path": "./chunk-00003.bin",
+      "size": 16777216,
+      "sha256": "01e7c3c51b0652dc4d62d8c8dd34d98095e4994b531dc80c881240ad9d9062b5",
+      "gitBlobSha": "74f484dea3fcc4eb36306fce4503cbe52e8a57ad"
+    },
+    {
+      "path": "./chunk-00004.bin",
+      "size": 1643243,
+      "sha256": "0655ab90abf38f84d939ee48aabcd30592fc9142d74e3c88a3326eba3484aab6",
+      "gitBlobSha": "e73b4f91bff6a5afc3187bec3f41d02e5b58c49f"
+    }
+  ],
+  "createdAt": "2026-11-29T22:32:35.853Z"
+}
