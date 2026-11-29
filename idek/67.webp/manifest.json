@@ -1,0 +1,16 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "67.webp",
+  "mimeType": "image/webp",
+  "size": 21790,
+  "chunkSize": 4194304,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 21790,
+      "sha256": "41c878672a5399b726bb2957a10fa99b547669daefae9a8f86c8a98c5aa0503d",
+      "gitBlobSha": "57caf134033623137141f9864912442798aa0054"
+    }
+  ],
+  "createdAt": "2026-11-29T22:53:21.877Z"
+}
