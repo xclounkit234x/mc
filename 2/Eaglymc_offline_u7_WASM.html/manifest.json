@@ -1,0 +1,22 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "Eaglymc_offline_u7_WASM.html",
+  "mimeType": "text/html",
+  "size": 25322147,
+  "chunkSize": 16777216,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 16777216,
+      "sha256": "ad7eb2062306ae27bd19e50159b0e0d153f9455d97421331e21380fa825838b8",
+      "gitBlobSha": "9a2e9ef3b9c367d9b5775df5ef3bd1a73259ac18"
+    },
+    {
+      "path": "./chunk-00002.bin",
+      "size": 8544931,
+      "sha256": "53408a6580b18d3adaa0149205c57cd3ea8a4a9d54a090349fb52cc558d416c1",
+      "gitBlobSha": "e78168b1f3ae2d0d37bd7b20bad795cfd1fb4d41"
+    }
+  ],
+  "createdAt": "2026-11-29T22:34:04.420Z"
+}
