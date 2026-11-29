@@ -1,0 +1,40 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "EaglercraftRanked-1.2-1.8-Offline.html",
+  "mimeType": "text/html",
+  "size": 73415808,
+  "chunkSize": 16777216,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 16777216,
+      "sha256": "64a321cdcddc28f8fb9524ebd93a0726f62108ecbbb2299b748b28336e2b5788",
+      "gitBlobSha": "dfdbefa5cb0f74aa684f12c0bbb91369b7a2eb96"
+    },
+    {
+      "path": "./chunk-00002.bin",
+      "size": 16777216,
+      "sha256": "5b77346910dfce571a3a664fe9b3cb086f3db85322a056cc37fe9b198de94a18",
+      "gitBlobSha": "abfd446bd09d15f5c538d7384dec67e273cc36e5"
+    },
+    {
+      "path": "./chunk-00003.bin",
+      "size": 16777216,
+      "sha256": "3dcdd4313efac4ef1d7ddbd44ea0923e122651892ed027b44211685b0f5a5285",
+      "gitBlobSha": "dd9d7bbf9e4ad788b127311ef602b379363d94e7"
+    },
+    {
+      "path": "./chunk-00004.bin",
+      "size": 16777216,
+      "sha256": "51ca9656406ee0f4711b0699a7d31f3058fc1bda1a2e84225abb5db0c65957ab",
+      "gitBlobSha": "592c068453dd22c0837e33861532afd9958e96fb"
+    },
+    {
+      "path": "./chunk-00005.bin",
+      "size": 6306944,
+      "sha256": "afdda26c2c751fe4d20e6ef6146d34273801a643d19c8e2f9b9b4680dac87a5c",
+      "gitBlobSha": "24da494367d49826c2d5eab52aab7fa869412248"
+    }
+  ],
+  "createdAt": "2026-11-29T22:38:00.070Z"
+}
