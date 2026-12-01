@@ -1,0 +1,28 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "eaglercraft.dev_Starlike_Client_0.4.2_JS.html",
+  "mimeType": "text/html",
+  "size": 32910238,
+  "chunkSize": 12582912,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 12582912,
+      "sha256": "ecc68201bdf4943966f0fbf376fe4af4517288e65838f0cbe781cc23a8f91ec5",
+      "gitBlobSha": "9747a10fbc18607d5a2681c98bdb8a97d960a06e"
+    },
+    {
+      "path": "./chunk-00002.bin",
+      "size": 12582912,
+      "sha256": "f24d07c58b671fccb70157ac039ddba13b6a5ac1ad3d06060b3dd3bc727d3b8a",
+      "gitBlobSha": "9cc3fa21b11a30ad47cdad0c6a214611787980d5"
+    },
+    {
+      "path": "./chunk-00003.bin",
+      "size": 7744414,
+      "sha256": "db788c64b25d80026e2c81b6761d606be2c21acfc72d13afb9b52c3bc525ebe5",
+      "gitBlobSha": "de4719e5045f1de501e1979791c85951f3f1793c"
+    }
+  ],
+  "createdAt": "2026-12-01T23:54:00.757Z"
+}
