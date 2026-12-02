@@ -37,10 +37,8 @@ def main() -> None:
     args = ap.parse_args()
     if not SOURCE.is_dir():
         raise SystemExit("Source checkout does not contain source/game.")
-    if DEST.exists():
-        raise SystemExit("Destination game/ already exists on this branch. Refusing to overwrite it.")
-    DEST.mkdir(parents=True)
-    CHUNK_ROOT.mkdir(parents=True)
+    DEST.mkdir(parents=True, exist_ok=True)
+    CHUNK_ROOT.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in SOURCE.rglob("*") if p.is_file() or p.is_symlink())
     manifest = {"format":"gx-game-chunk-map-v1","version":1,"chunkLimit":CHUNK_LIMIT,
                 "sourceRepository":"xclounkit234x/-.-","sourcePath":"game/","files":{}}
@@ -98,9 +96,9 @@ def main() -> None:
                 import re
                 match = re.search(r"<!doctype[^>]*>", original, flags=re.IGNORECASE)
                 if match:
-                    original = original[:match.end()] + "\\n" + tag + original[match.end():]
+                    original = original[:match.end()] + "\n" + tag + original[match.end():]
                 else:
-                    original = tag + "\\n" + original
+                    original = tag + "\n" + original
                 dst.write_text(original, encoding="utf-8")
                 run("git", "add", "-f", "--", str(dst))
 
