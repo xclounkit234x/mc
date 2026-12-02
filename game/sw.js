@@ -91,8 +91,13 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     try {
       if (!fileMap) await loadManifest();
-      const entry = fileMap[relative];
-      if (!entry) return fetch(request);
+      // Resolve directory URLs to their index.html manifest entry.
+const entry = fileMap[relative] ||
+  (relative.endsWith("/")
+    ? fileMap[relative + "index.html"]
+    : null);
+
+if (!entry) return fetch(request);
       return await serveFile(request,entry);
     } catch (error) {
       return new Response("GX game file reconstruction failed: "+(error?.message||error),{
