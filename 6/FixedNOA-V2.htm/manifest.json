@@ -1,0 +1,22 @@
+{
+  "format": "gx-xk-large-file-v1",
+  "fileName": "FixedNOA V2.htm",
+  "mimeType": "text/html",
+  "size": 14109876,
+  "chunkSize": 12582912,
+  "chunks": [
+    {
+      "path": "./chunk-00001.bin",
+      "size": 12582912,
+      "sha256": "f36a3725e460d67497c982ba650e1a7c7719eb87678c0f8b5753e30dc0f81df9",
+      "gitBlobSha": "7942dca13b6cceedf0edd63243092666b3a2700f"
+    },
+    {
+      "path": "./chunk-00002.bin",
+      "size": 1526964,
+      "sha256": "77ac5a235df33d85bf5e6063e9ecfc6aba5488e84d9648e1b42d1db3fee7749d",
+      "gitBlobSha": "1a20f0d6b2048d5ec5f49e45dc0715fe0b23703b"
+    }
+  ],
+  "createdAt": "2026-12-02T00:02:44.701Z"
+}
