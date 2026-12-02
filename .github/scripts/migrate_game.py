@@ -27,27 +27,8 @@ def html_bootstrap() -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preparing game…</title>
 <style>html,body{height:100%;margin:0;background:#090d16;color:#e8edf7;font:15px system-ui}main{min-height:100%;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}small{color:#9aa8bf}</style>
-<main><div><h2>Preparing game files…</h2><p id="status">Starting the game file service.</p><small>This happens once while the service worker takes control.</small></div></main>
-<script>
-(async()=>{
- const status=document.getElementById('status');
- try {
-  if(!('serviceWorker' in navigator)) throw new Error('This browser does not support service workers.');
-  await navigator.serviceWorker.register('/game/sw.js',{scope:'/game/'});
-  await navigator.serviceWorker.ready;
-  if(!navigator.serviceWorker.controller){
-   status.textContent='Waiting for the file service to take control…';
-   await new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>reject(new Error('The service worker did not take control. Reload and try again.')),20000);
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve();},{once:true});
-   });
-  }
-  location.reload();
- } catch(error) {
-  status.textContent=error && error.message ? error.message : String(error);
- }
-})();
-</script>
+<main><div><h2>Preparing game files…</h2><p>The game file service is starting.</p></div></main>
+<script src="/game/gx-register.js"></script>
 """
 
 def main() -> None:
@@ -110,6 +91,19 @@ def main() -> None:
             chunked_files += 1
             staged_bytes += size
 
+        if Path(rel).suffix.lower() in (".html", ".htm") and size <= CHUNK_LIMIT:
+            original = dst.read_text(encoding="utf-8", errors="replace")
+            tag = '<script src="/game/gx-register.js"></script>'
+            if tag not in original:
+                import re
+                match = re.search(r"<!doctype[^>]*>", original, flags=re.IGNORECASE)
+                if match:
+                    original = original[:match.end()] + "\\n" + tag + original[match.end():]
+                else:
+                    original = tag + "\\n" + original
+                dst.write_text(original, encoding="utf-8")
+                run("git", "add", "-f", "--", str(dst))
+
         if staged_bytes >= BATCH_LIMIT:
             commit_and_push(args.branch, f"Import game assets batch ({copied_files} regular, {chunked_files} chunked)")
             staged_bytes = 0
@@ -117,11 +111,37 @@ def main() -> None:
     manifest_path = CHUNK_ROOT / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, separators=(",",":"), ensure_ascii=False), encoding="utf-8")
     (DEST / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8")
-    run("git", "add", "-f", "--", str(manifest_path), str(DEST / "sw.js"))
+    (DEST / "gx-register.js").write_text(REGISTER_SCRIPT, encoding="utf-8")
+    run("git", "add", "-f", "--", str(manifest_path), str(DEST / "sw.js"), str(DEST / "gx-register.js"))
     commit_and_push(args.branch, "Add game chunk manifest and transparent service worker")
     print(json.dumps({"status":"complete","files":len(files),"regularFiles":copied_files,
         "chunkedFiles":chunked_files,"sourceBytes":total_source_bytes,"chunkLimit":CHUNK_LIMIT,
         "manifestEntries":len(manifest["files"]),"branch":args.branch}, indent=2))
+
+
+REGISTER_SCRIPT = r'''/* Register the GX game worker before project scripts and assets load. */
+(async () => {
+  if (!("serviceWorker" in navigator) || navigator.serviceWorker.controller) return;
+  try {
+    await navigator.serviceWorker.register("/game/sw.js", { scope: "/game/" });
+    await navigator.serviceWorker.ready;
+    if (navigator.serviceWorker.controller) {
+      location.reload();
+      return;
+    }
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("GX game worker activation timed out")), 30000);
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+    });
+    location.reload();
+  } catch (error) {
+    console.error("[GX] Could not activate game file service worker:", error);
+  }
+})();
+'''
 
 SERVICE_WORKER = r'''/* GX game file service worker: transparent reconstruction for chunked /game files. */
 const BASE = new URL("./", self.registration.scope);
