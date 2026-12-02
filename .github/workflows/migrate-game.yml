@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: game-migration-${ github.ref }
+  group: game-migration-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
       - name: Checkout destination branch
         uses: actions/checkout@v4
         with:
-          ref: ${ github.ref_name }
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Checkout source game directory only
@@ -39,4 +39,4 @@ jobs:
 
       - name: Import, chunk, verify, and push in batches
         run: |
-          python3 .github/scripts/migrate_game.py --branch "${ github.ref_name }"
+          python3 .github/scripts/migrate_game.py --branch "${{ github.ref_name }}"
