@@ -1,6 +1,9 @@
 name: Migrate game files (chunked)
 
 on:
+  push:
+    branches:
+      - migration/game-chunked-import
   workflow_dispatch:
 
 permissions:
